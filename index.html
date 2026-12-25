@@ -501,6 +501,72 @@ body {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* 2-screen layout: Card view (default) vs Portfolio view */
+.shell.card-only {
+  min-height: calc(100vh - 36px - env(safe-area-inset-bottom));
+  justify-content: center;
+}
+.act.portfolio-cta {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding: 0 18px;
+  min-height: 48px;
+  border-color: rgba(30, 58, 95, 0.28);
+  background: rgba(30, 58, 95, 0.05);
+  color: var(--mint-strong);
+  font-weight: 800;
+}
+.act.portfolio-cta:active {
+  background: rgba(30, 58, 95, 0.1);
+}
+.portfolio-cta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.portfolio-cta-arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+.portfolio-view {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+.portfolio-view.open {
+  display: flex;
+}
+.back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+.back-btn:active {
+  transform: scale(0.98);
+  background: var(--surface-2);
+}
+.back-brand {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
 @media (max-width: 560px) {
   .brand-name { font-size: 36px; }
   .owner-name { font-size: 28px; }
@@ -513,10 +579,10 @@ body {
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="shell card-only" id="shell">
 
   <!-- Hero Digital Business Card -->
-  <header class="card-hero">
+  <header class="card-hero" id="cardView">
     <p class="brand-en">GLORY HOME</p>
     <h1 class="brand-name">글로리홈</h1>
     <p class="hero-tagline">온·오프라인 통합 브랜드 &amp; 마케팅 파트너</p>
@@ -564,8 +630,21 @@ body {
         <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
         이메일 복사
       </button>
+      <a class="act portfolio-cta" href="#portfolio" id="openPortfolio">
+        <span class="portfolio-cta-left">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          통합 서비스 포트폴리오
+        </span>
+        <span class="portfolio-cta-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </header>
+
+  <div class="portfolio-view" id="portfolioView" aria-hidden="true">
+    <div class="back-bar">
+      <button class="back-btn" type="button" id="backToCard">← 명함으로 돌아가기</button>
+      <span class="back-brand">글로리홈 문형섭</span>
+    </div>
 
   <!-- Services (Online + Offline 제작 unified) -->
   <section class="section">
@@ -631,6 +710,7 @@ body {
     TEL 010-6261-0116 · FAX 0504 199 0116 · 카톡 hsmoon16<br/>
     01062610116@nate.com · 세금계산서 발행 가능
   </footer>
+  </div>
 
 </div>
 
@@ -878,6 +958,38 @@ function copyText(text, label) {
 document.getElementById("copyPhone").addEventListener("click", () => copyText("010-6261-0116", "전화번호"));
 document.getElementById("copyEmail").addEventListener("click", () => copyText("01062610116@nate.com", "이메일"));
 
+const shellEl = document.getElementById("shell");
+const cardViewEl = document.getElementById("cardView");
+const portfolioViewEl = document.getElementById("portfolioView");
+
+function syncView() {
+  const showPortfolio = location.hash === "#portfolio";
+  cardViewEl.style.display = showPortfolio ? "none" : "block";
+  portfolioViewEl.classList.toggle("open", showPortfolio);
+  portfolioViewEl.setAttribute("aria-hidden", showPortfolio ? "false" : "true");
+  shellEl.classList.toggle("card-only", !showPortfolio);
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("openPortfolio").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (location.hash !== "#portfolio") {
+    history.pushState(null, "", "#portfolio");
+  }
+  syncView();
+});
+
+document.getElementById("backToCard").addEventListener("click", () => {
+  if (location.hash === "#portfolio") {
+    history.pushState(null, "", location.pathname + location.search);
+  }
+  syncView();
+});
+
+window.addEventListener("popstate", syncView);
+window.addEventListener("hashchange", syncView);
+
+syncView();
 renderList();
 </script>
 </body>
