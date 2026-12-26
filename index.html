@@ -11,571 +11,164 @@
 <meta property="og:url" content="https://hsmoon16-lgtm.github.io/gloryhome-card/" />
 <meta property="og:site_name" content="글로리홈" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:image" content="https://hsmoon16-lgtm.github.io/gloryhome-card/og-image.png" />
-<meta property="og:image:width" content="1300" />
-<meta property="og:image:height" content="1300" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://hsmoon16-lgtm.github.io/gloryhome-card/gloryhome-preview-v2.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta name="twitter:card" content="summary_large_image" />
 <style>
-:root {
-  --bg: #F4F6F9;
-  --bg-deep: #0F172A;
-  --surface: #FFFFFF;
-  --surface-2: #F8FAFC;
-  --line: rgba(15, 23, 42, 0.12);
-  --line-soft: rgba(15, 23, 42, 0.08);
-  --mint: #1E3A5F;
-  --mint-strong: #162C49;
-  --mint-ink: #FFFFFF;
-  --white: #0F172A;
-  --text: #0F172A;
-  --sub: #334155;
-  --muted: #64748B;
-}
-
-* { box-sizing: border-box; }
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(30, 58, 95, 0.06), transparent 45%),
-    radial-gradient(circle at 90% 100%, rgba(166, 124, 46, 0.06), transparent 45%),
-    #F4F6F9;
-  padding: 18px 16px calc(30px + env(safe-area-inset-bottom));
-}
-
-.shell {
-  max-width: 720px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Top Deep-Green Hero Card (Muse tone) */
-.card-hero {
-  position: relative;
-  border-radius: 24px;
-  background: linear-gradient(155deg, #FFFFFF 0%, #FAFBFD 65%, #F2F5F9 100%);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  padding: 24px 22px 22px;
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
-  overflow: hidden;
-}
-.card-hero::after {
-  content: "";
-  position: absolute;
-  right: -46px;
-  top: -46px;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  border: 22px solid rgba(30, 58, 95, 0.045);
-  pointer-events: none;
-}
-
-.brand-en {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  color: var(--mint);
-  margin: 0 0 2px;
-}
-.brand-name {
-  font-size: 40px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  margin: 0 0 10px;
-  color: var(--white);
-}
-.hero-tagline {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  margin: 0 0 5px;
-}
-.hero-sub {
-  font-size: 14px;
-  color: var(--sub);
-  margin: 0;
-  line-height: 1.45;
-}
-.accent-bar {
-  width: 52px;
-  height: 4px;
-  border-radius: 99px;
-  background: var(--mint);
-  margin: 18px 0 16px;
-}
-
-.owner-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 0 0 8px;
-}
-.owner-name {
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  color: var(--white);
-}
-.owner-role {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--mint);
-}
-.owner-phone {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: 0.015em;
-  color: var(--white);
-  margin: 0 0 14px;
-  line-height: 1.1;
-}
-
-.meta-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 18px;
-  font-size: 14.5px;
-}
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  align-items: baseline;
-}
-.meta-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.meta-label {
-  color: var(--mint);
-  font-weight: 800;
-}
-.meta-val {
-  color: var(--text);
-  font-weight: 600;
-  word-break: break-all;
-}
-
-.svc-pills-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mint);
-  margin: 0 0 10px;
-}
-.svc-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: #F1F5F9;
-  color: #0F172A;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  font-size: 14.5px;
-  font-weight: 800;
-  padding: 9px 16px;
-  border-radius: 999px;
-  letter-spacing: -0.02em;
-  box-shadow: none;
-}
-.pill-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #1E3A5F;
-  flex: 0 0 auto;
-}
-
-/* 2x2 Action Buttons matching Muse layout */
-.action-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.act {
-  appearance: none;
-  border: 1.5px solid var(--mint);
-  background: transparent;
-  color: var(--white);
-  border-radius: 14px;
-  min-height: 50px;
-  padding: 11px 12px;
-  font-size: 15px;
-  font-weight: 800;
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease;
-  font-family: inherit;
-}
-.act:active { transform: scale(0.98); opacity: 0.9; }
-.act.primary {
-  background: var(--mint);
-  border-color: var(--mint);
-  color: var(--mint-ink);
-}
-.act svg {
-  width: 17px;
-  height: 17px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: 0 0 auto;
-}
-
-/* Sections below Hero */
-.section {
-  background: var(--surface);
-  border: 1px solid var(--line-soft);
-  border-radius: 20px;
-  padding: 18px 16px;
-}
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.sec-title {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--white);
-}
-.sec-count {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mint);
-  letter-spacing: 0.06em;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 12px;
-}
-.chip {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: #F1F5F9;
-  color: var(--sub);
-  border-radius: 999px;
-  padding: 8px 13px;
-  min-height: 38px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: inherit;
-}
-.chip.active {
-  background: var(--mint);
-  border-color: var(--mint);
-  color: var(--mint-ink);
-}
-
-.svc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.svc-item {
-  border-radius: 14px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-  overflow: hidden;
-}
-.svc-item.open {
-  border-color: var(--mint);
-}
-.svc-btn {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  color: var(--text);
-  padding: 13px 14px;
-  min-height: 58px;
-  text-align: left;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 10px;
-  align-items: center;
-  font-family: inherit;
-}
-.svc-name {
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--white);
-}
-.svc-meta {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.svc-price {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--mint);
-  text-align: right;
-  white-space: nowrap;
-}
-.svc-body {
-  display: none;
-  padding: 0 14px 14px;
-  border-top: 1px solid rgba(15, 23, 42, 0.08);
-  font-size: 13px;
-  color: var(--sub);
-  line-height: 1.5;
-}
-.svc-item.open .svc-body { display: block; padding-top: 11px; }
-.tier-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 10px;
-}
-.tier {
-  background: #FFFFFF;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  padding: 8px 6px;
-  text-align: center;
-}
-.tier-label {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 11.5px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-}
-.tier-val {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--white);
-  margin-top: 2px;
-}
-.svc-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
-  color: var(--mint-strong);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-/* Offline Bizhows / Smartstore */
-.offline-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-}
-.off-card {
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-  border-radius: 14px;
-  padding: 13px;
-}
-.off-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--mint-ink);
-  background: var(--mint);
-  border-radius: 6px;
-  padding: 2px 7px;
-  margin-bottom: 7px;
-}
-.off-name {
-  font-size: 14.5px;
-  font-weight: 700;
-  margin: 0 0 4px;
-  color: var(--white);
-}
-.off-desc {
-  font-size: 12.5px;
-  color: var(--sub);
-  line-height: 1.45;
-  margin: 0;
-}
-.notice-bar {
-  margin-top: 11px;
-  padding: 12px 13px;
-  border-radius: 12px;
-  background: #F1F5F9;
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-  color: var(--sub);
-  line-height: 1.55;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-.step {
-  background: var(--surface-2);
-  border: 1px solid var(--line-soft);
-  border-radius: 13px;
-  padding: 12px 10px;
-}
-.step-num {
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--mint);
-  margin-bottom: 4px;
-}
-.step-title {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 3px;
-  color: var(--white);
-}
-.step-desc {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-.footer {
-  text-align: center;
-  padding: 8px 10px 4px;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-.footer strong { color: var(--white); }
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  transform: translateX(-50%) translateY(20px);
-  background: #0F172A;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  padding: 10px 16px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-  z-index: 20;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* 2-screen layout: Card view (default) vs Portfolio view */
-.shell.card-only {
-  min-height: calc(100vh - 36px - env(safe-area-inset-bottom));
-  justify-content: center;
-}
-.act.portfolio-cta {
-  grid-column: 1 / -1;
-  justify-content: space-between;
-  padding: 0 18px;
-  min-height: 48px;
-  border-color: rgba(30, 58, 95, 0.28);
-  background: rgba(30, 58, 95, 0.05);
-  color: var(--mint-strong);
-  font-weight: 800;
-}
-.act.portfolio-cta:active {
-  background: rgba(30, 58, 95, 0.1);
-}
-.portfolio-cta-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.portfolio-cta-arrow {
-  font-size: 16px;
-  line-height: 1;
-}
-.portfolio-view {
-  display: none;
-  flex-direction: column;
-  gap: 16px;
-}
-.portfolio-view.open {
-  display: flex;
-}
-.back-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-.back-btn:active {
-  transform: scale(0.98);
-  background: var(--surface-2);
-}
-.back-brand {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-@media (max-width: 560px) {
-  .brand-name { font-size: 36px; }
-  .owner-name { font-size: 28px; }
-  .owner-phone { font-size: 30px; }
-  .offline-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tier-grid { grid-template-columns: 1fr; }
-  .tier { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; }
-}
+:root{
+  color-scheme:light;
+  --green:#183831;--deep:#102923;--gold:#C5A86C;--gold-ink:#775c2d;
+  --surface:#fff;--surface-2:#f8f8f5;--text:#183831;--white:#183831;
+  --sub:#3e514a;--muted:#61716b;--line:#e0e5df;--line-soft:#e9ece7;
+  --mint:#183831;--mint-strong:#183831;--mint-ink:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-width:0;min-height:100%;color:var(--text);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans", "Noto Sans CJK KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+body{background:radial-gradient(ellipse at 18% 0%,#f9faf7 0%,transparent 52%),linear-gradient(145deg,#e5e9e2,#f2f0e9 80%);padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #b18a45;outline-offset:3px}
+.shell{width:100%;max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.shell.card-only{max-width:558px;min-height:calc(100vh - 48px - env(safe-area-inset-bottom));min-height:calc(100svh - 48px - env(safe-area-inset-bottom));justify-content:center}
+.card-hero{overflow:hidden;border-radius:22px;background:#fff;border:1px solid #dce2da;box-shadow:0 26px 65px -24px #18383155,0 8px 25px #18383112}
+.brand-panel{position:relative;isolation:isolate;overflow:hidden;padding:30px 30px 28px;background:linear-gradient(125deg,#102923 0%,#183831 60%,#25473b 100%);color:#fff}
+.brand-panel::after{content:"";position:absolute;z-index:-1;inset:10px 10px 10px auto;width:42%;border:1px solid #c5a86c55;border-radius:0 12px 0 0;background:repeating-linear-gradient(90deg,transparent 0 23px,#c5a86c17 23px 24px),repeating-linear-gradient(145deg,transparent 0 39px,#c5a86c20 39px 40px);mask-image:linear-gradient(90deg,transparent,black)}
+.brand-panel::before{content:"";position:absolute;height:2px;left:30px;right:30px;bottom:0;background:linear-gradient(90deg,#c5a86c,#ead8a7 45%,#c5a86c60)}
+.brand-en{margin:0 0 5px;color:#e4cd96;font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:500;letter-spacing:.24em;line-height:1.2}
+.brand-name{margin:0 0 13px;font-size:clamp(32px,7vw,44px);line-height:1.1;letter-spacing:-.065em;font-weight:750}
+.hero-tagline{margin:0 0 5px;font-size:16px;font-weight:650;line-height:1.4;letter-spacing:-.035em;color:#f8f8f4}
+.hero-sub{margin:0;font-size:13px;line-height:1.45;color:#d5e1d9;letter-spacing:-.03em}
+.card-body{padding:23px 30px 25px}
+.owner-row{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.owner-name{font-size:30px;font-weight:750;line-height:1.15;letter-spacing:-.045em}
+.owner-role{font-size:14px;color:var(--gold-ink);font-weight:650}
+.owner-phone{display:block;width:fit-content;color:var(--green);text-decoration:none;font-size:29px;line-height:1.2;font-weight:650;letter-spacing:.015em;font-variant-numeric:tabular-nums;margin:0 0 13px}
+.meta-lines{display:grid;gap:5px;margin-bottom:15px;font-size:13px;line-height:1.35}
+.meta-row{display:flex;flex-wrap:wrap;gap:5px 20px}
+.meta-item{display:inline-flex;align-items:baseline;gap:6px;min-width:0}
+.meta-label{color:var(--muted);font-size:11px;font-weight:650}
+.meta-val{color:var(--text);font-weight:550;text-decoration:none}
+.svc-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:10px 0 13px;border-top:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#f7f7f2;border:1px solid #e8e5d9;border-radius:3px;padding:6px 8px;font-size:11.5px;line-height:1.2;font-weight:650;color:#4f5a4e;letter-spacing:-.025em}
+.pill-dot{width:5px;height:5px;background:#a78345;transform:rotate(45deg);flex:0 0 auto}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.act{appearance:none;min-height:46px;min-width:0;padding:8px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;color:var(--green);background:white;border:1px solid #d5ded5;text-decoration:none;font-size:14px;font-weight:650;line-height:1.2;transition:background .15s,transform .15s}
+.act:hover{background:#f0f4ef}
+.act:active{transform:translateY(1px)}
+.act.primary{background:var(--green);color:white;border-color:var(--green)}
+.act.primary:hover{background:#25473b}
+.act.gold{background:#f7f3e9;border-color:#d5c39f}
+.act svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.quick-actions .act{min-height:39px;font-size:12px;padding:6px 2px;gap:4px}
+.quick-actions .act svg{width:14px;height:14px}
+.act.portfolio-cta{margin-top:10px;min-height:46px;background:#f2f5f0;border-color:#dce4d9;justify-content:space-between;padding:10px 13px;font-size:13.5px}
+.portfolio-cta-left{display:inline-flex;align-items:center;gap:8px}
+.portfolio-cta-arrow{font-size:18px;color:var(--gold-ink)}
+.share-strip{display:flex;align-items:center;justify-content:center;margin-top:5px}
+.share-text{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:0;background:transparent;color:#53655c;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:2px 10px}
+.portfolio-view{display:none;flex-direction:column;gap:14px}
+.portfolio-view.open{display:flex}
+.back-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #cbd6ca;background:var(--surface);color:var(--green);font-size:13px;font-weight:650}
+.back-brand{font-family:Georgia,Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--green)}
+.section{background:var(--surface);border:1px solid #dbe4d9;border-radius:15px;padding:20px;box-shadow:0 5px 18px #1838310a}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #e9e4d4}
+.sec-title{margin:0;font-size:19px;font-weight:750;letter-spacing:-.04em}
+.sec-count{font-size:12px;font-weight:650;color:var(--gold-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{min-height:40px;border:1px solid #dce3d9;background:#f7f8f5;color:var(--sub);border-radius:7px;padding:8px 12px;font-size:12px;font-weight:650}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.svc-list{display:flex;flex-direction:column;gap:7px}
+.svc-item{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.svc-item.open{background:#fff;border-color:#b6a57b}
+.svc-btn{width:100%;border:0;color:var(--text);background:transparent;text-align:left;padding:13px;min-height:66px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.svc-name{font-size:14px;line-height:1.45;font-weight:700;letter-spacing:-.02em}
+.svc-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.svc-price{font-size:14px;color:var(--green);text-align:right;white-space:nowrap;font-weight:750}
+.svc-price::after{content:"＋";margin-left:6px;color:var(--gold-ink);font-size:14px;font-weight:500}
+.svc-item.open .svc-price::after{content:"−"}
+.svc-body{display:none;padding:12px 13px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.65}
+.svc-item.open .svc-body{display:block}
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.tier{background:#f5f6f2;border:1px solid var(--line-soft);border-radius:6px;padding:8px 6px;text-align:center}
+.tier-label{color:var(--muted);font-size:11px}
+.tier-val{margin-top:2px;font-size:13px;font-weight:700;color:var(--green)}
+.svc-link{display:inline-flex;margin-top:13px;padding:9px 11px;background:#edf2ec;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;color:var(--green)}
+.notice-bar{margin-top:12px;padding:12px;border:1px solid #dfd4bb;border-radius:8px;background:#faf7ee;font-size:12px;color:var(--sub);line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.step{padding:11px 10px;border-radius:7px;background:#f5f6f2;border:1px solid var(--line-soft)}
+.step-num{font-family:Georgia,serif;font-size:17px;color:var(--gold-ink);margin-bottom:5px}
+.step-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.footer{text-align:center;padding:6px 8px;font-size:11px;color:var(--muted);line-height:1.8}
+.footer strong{color:var(--green)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,10px);max-width:calc(100% - 24px);width:max-content;padding:10px 14px;border-radius:9px;background:var(--deep);color:white;font-size:13px;line-height:1.4;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px #10292335;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){
+body{padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+.shell.card-only{min-height:calc(100vh - 24px - env(safe-area-inset-bottom));min-height:calc(100svh - 24px - env(safe-area-inset-bottom))}
+.card-hero{border-radius:15px}
+.brand-panel{padding:21px 20px 20px}
+.brand-panel::before{left:20px;right:20px}
+.brand-en{font-size:13px}
+.brand-name{font-size:35px;margin-bottom:10px}
+.hero-tagline{font-size:14px}
+.hero-sub{font-size:12px}
+.card-body{padding:18px 20px 14px}
+.owner-name{font-size:27px}
+.owner-phone{font-size:27px;margin-bottom:10px}
+.meta-lines{font-size:12px;margin-bottom:11px}
+.meta-row{gap:5px 14px}
+.svc-pills{padding:8px 0 10px;gap:4px}
+.pill{font-size:11px;padding:5px 6px}
+.action-grid{gap:6px}
+.act{min-height:44px;font-size:13px}
+.quick-actions{gap:5px;margin-top:5px}
+.quick-actions .act{min-height:39px}
+.act.portfolio-cta{margin-top:7px;min-height:43px}
+.section{padding:15px 12px}
+.sec-title{font-size:17px}
+.svc-btn{padding:12px 10px}
+.svc-price{font-size:12px}
+.svc-name{font-size:13px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+body{padding:8px 7px calc(8px + env(safe-area-inset-bottom))}
+.shell.card-only{min-height:calc(100vh - 16px - env(safe-area-inset-bottom));min-height:calc(100svh - 16px - env(safe-area-inset-bottom))}
+.brand-panel{padding:15px 15px 15px}
+.brand-panel::before{left:15px;right:15px}
+.brand-en{font-size:12px;margin-bottom:4px}
+.brand-name{font-size:31px;margin-bottom:7px}
+.hero-tagline{font-size:13px;margin-bottom:3px}
+.hero-sub{font-size:11.5px}
+.card-body{padding:12px 15px 9px}
+.owner-name{font-size:25px}
+.owner-role{font-size:12px}
+.owner-phone{font-size:25px;margin-bottom:8px}
+.meta-lines{gap:4px;margin-bottom:9px;font-size:11.5px}
+.meta-row{gap:4px 10px}
+.meta-label{font-size:10.5px}
+.svc-pills{gap:4px;padding:7px 0 8px}
+.pill{font-size:10px;padding:5px 4px;gap:4px}
+.quick-actions .act{font-size:11px;min-height:37px}
+.quick-actions .act svg{width:13px;height:13px}
+.share-text{min-height:30px;font-size:11px}
+.share-strip{margin-top:2px}
+}
+@media(max-width:340px){
+.brand-panel{padding:13px 13px 13px}
+.card-body{padding:10px 13px 8px}
+.brand-name{font-size:29px}
+.hero-tagline{font-size:12px}
+.hero-sub{font-size:11px}
+.pill{font-size:9.5px}
+.quick-actions .act svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -583,18 +176,20 @@ body {
 
   <!-- Hero Digital Business Card -->
   <header class="card-hero" id="cardView">
+    <div class="brand-panel">
     <p class="brand-en">GLORY HOME</p>
     <h1 class="brand-name">글로리홈</h1>
     <p class="hero-tagline">온·오프라인 통합 브랜드 &amp; 마케팅 파트너</p>
     <p class="hero-sub">전략부터 제작·전환까지, 매출을 설계하는 크리에이티브</p>
 
-    <div class="accent-bar" aria-hidden="true"></div>
+    </div>
+    <div class="card-body">
 
     <div class="owner-row">
       <span class="owner-name">문형섭</span>
       <span class="owner-role">대표</span>
     </div>
-    <p class="owner-phone">010-6261-0116</p>
+    <a class="owner-phone" href="tel:010-6261-0116">010-6261-0116</a>
 
     <div class="meta-lines">
       <div class="meta-row">
@@ -606,7 +201,7 @@ body {
       </div>
     </div>
 
-    <p class="svc-pills-label">서비스</p>
+    
     <div class="svc-pills">
       <span class="pill"><span class="pill-dot"></span>마케팅 콘텐츠 제작</span>
       <span class="pill"><span class="pill-dot"></span>자동화 웹 IT 구축</span>
@@ -614,29 +209,22 @@ body {
     </div>
 
     <div class="action-grid">
-      <a class="act primary" href="tel:010-6261-0116">
-        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>
-        전화 걸기
-      </a>
-      <button class="act" type="button" id="copyPhone">
-        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        번호 복사
-      </button>
-      <a class="act" id="saveVcf" download="글로리홈_문형섭.vcf" href="#">
-        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-        연락처 저장
-      </a>
-      <button class="act" type="button" id="copyEmail">
-        <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
-        이메일 복사
-      </button>
-      <a class="act portfolio-cta" href="#portfolio" id="openPortfolio">
-        <span class="portfolio-cta-left">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          통합 서비스 포트폴리오
-        </span>
-        <span class="portfolio-cta-arrow" aria-hidden="true">→</span>
-      </a>
+      <a class="act primary" href="tel:010-6261-0116" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.11a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92z"/></svg>전화 걸기</a>
+      <a class="act gold" href="#" id="saveVcf" download="글로리홈_문형섭.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></svg>연락처 저장</a>
+    </div>
+    <div class="quick-actions">
+      <a class="act " href="sms:010-6261-0116" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>문자 보내기</a>
+      <a class="act " href="mailto:01062610116@nate.com" ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>이메일 보내기</a>
+      <button class="act" type="button" id="copyKakao"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>카카오 ID 복사</button>
+      <button class="act" type="button" id="copyPhone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>번호 복사</button>
+      <button class="act" type="button" id="copyEmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>이메일 복사</button>
+      <button class="act" type="button" id="copyLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5m2.2 4.7a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg>링크 복사</button>
+    </div>
+    <a class="act portfolio-cta" href="#portfolio" id="openPortfolio">
+      <span class="portfolio-cta-left"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>통합 서비스 포트폴리오</span>
+      <span class="portfolio-cta-arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="share-strip"><button class="share-text" type="button" id="copyKakaoText">카카오톡용 명함 문구 복사</button></div>
     </div>
   </header>
 
@@ -650,14 +238,14 @@ body {
   <section class="section">
     <div class="sec-head">
       <h2 class="sec-title">통합 서비스 포트폴리오</h2>
-      <span class="sec-count" id="svcCount">14 LIVE</span>
+      <span class="sec-count" id="svcCount">14개 서비스</span>
     </div>
 
-    <div class="chips" role="tablist" aria-label="서비스 분류">
-      <button class="chip active" type="button" data-cat="all">전체 (14)</button>
-      <button class="chip" type="button" data-cat="marketing">마케팅·콘텐츠 (5)</button>
-      <button class="chip" type="button" data-cat="auto">자동화·웹·IT (4)</button>
-      <button class="chip" type="button" data-cat="offline">오프라인 제작 (5)</button>
+    <div class="chips" role="group" aria-label="서비스 분류">
+      <button class="chip active" aria-pressed="true" type="button" data-cat="all">전체 (14)</button>
+      <button class="chip" aria-pressed="false" type="button" data-cat="marketing">마케팅·콘텐츠 (5)</button>
+      <button class="chip" aria-pressed="false" type="button" data-cat="auto">자동화·웹·IT (4)</button>
+      <button class="chip" aria-pressed="false" type="button" data-cat="offline">오프라인 제작 (5)</button>
     </div>
 
     <div class="svc-list" id="svcList"></div>
@@ -671,7 +259,6 @@ body {
   <section class="section">
     <div class="sec-head">
       <h2 class="sec-title">협업 프로세스</h2>
-      <span class="sec-count">4 STEPS</span>
     </div>
     <div class="steps">
       <div class="step">
@@ -871,7 +458,7 @@ let activeCat = "all";
 
 function renderList() {
   const rows = activeCat === "all" ? SERVICES : SERVICES.filter(s => s.cat === activeCat);
-  countEl.textContent = `${rows.length} LIVE`;
+  countEl.textContent = `${rows.length}개 서비스`;
   if (offlineNoticeEl) {
     offlineNoticeEl.style.display = (activeCat === "offline" || activeCat === "all") ? "block" : "none";
   }
@@ -905,8 +492,9 @@ function renderList() {
 
 document.querySelectorAll(".chip").forEach(chip => {
   chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    document.querySelectorAll(".chip").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed","false"); });
     chip.classList.add("active");
+    chip.setAttribute("aria-pressed","true");
     activeCat = chip.dataset.cat;
     renderList();
   });
@@ -938,26 +526,35 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
 }
 
-function copyText(text, label) {
+const CARD_URL = "https://hsmoon16-lgtm.github.io/gloryhome-card/";
+async function copyText(text, label) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      showToast(label + " 복사 완료");
+      return;
+    }
+  } catch (_) {}
   const ta = document.createElement("textarea");
   ta.value = text;
-  ta.setAttribute("readonly", "");
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
+  ta.setAttribute("readonly","");
+  ta.style.cssText = "position:fixed;opacity:0;inset:0;";
   document.body.appendChild(ta);
   ta.select();
-  try {
-    const ok = document.execCommand("copy");
-    showToast(ok ? `${label} 복사됨: ${text}` : `${label}: ${text} (길게 눌러 복사)`);
-  } catch (_) {
-    showToast(`${label}: ${text} (길게 눌러 복사)`);
-  }
-  document.body.removeChild(ta);
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch (_) {}
+  ta.remove();
+  if (copied) showToast(label + " 복사 완료");
+  else window.prompt(label + "을 직접 복사해 주세요.", text);
 }
-
 document.getElementById("copyPhone").addEventListener("click", () => copyText("010-6261-0116", "전화번호"));
 document.getElementById("copyEmail").addEventListener("click", () => copyText("01062610116@nate.com", "이메일"));
-
+document.getElementById("copyKakao").addEventListener("click", () => copyText("hsmoon16", "카카오 ID"));
+document.getElementById("copyLink").addEventListener("click", () => copyText(CARD_URL, "명함 링크"));
+document.getElementById("copyKakaoText").addEventListener("click", () => copyText(
+  ["글로리홈 | 문형섭 대표", "온·오프라인 통합 브랜드 & 마케팅 파트너", "전화 010-6261-0116", "카카오톡 hsmoon16", "이메일 01062610116@nate.com", "디지털 명함 " + CARD_URL].join("\n"),
+  "카카오톡용 명함 문구"
+));
 const shellEl = document.getElementById("shell");
 const cardViewEl = document.getElementById("cardView");
 const portfolioViewEl = document.getElementById("portfolioView");
