@@ -1638,6 +1638,7 @@ button, input, a { font-family: inherit; }
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<iframe name="gh_hidden_iframe" id="ghHiddenFrame" title="접수 처리" aria-hidden="true" tabindex="-1" style="display:none;width:0;height:0;border:0"></iframe>
 
 <script>
 (function () {
@@ -2113,16 +2114,22 @@ button, input, a { font-family: inherit; }
   var sending = false;
   var pendingRec = null;
   var sheetTimer = null;
+  var failTimer = null;
 
   function resetSubmitBtn() {
     submitBtn.disabled = false;
     submitBtn.textContent = '무료 시안 신청';
   }
 
+  function clearSendTimers() {
+    if (sheetTimer) { clearTimeout(sheetTimer); sheetTimer = null; }
+    if (failTimer) { clearTimeout(failTimer); failTimer = null; }
+  }
+
   function finishSend() {
     if (!sending) return;
     sending = false;
-    if (sheetTimer) { clearTimeout(sheetTimer); sheetTimer = null; }
+    clearSendTimers();
     resetSubmitBtn();
     var rec = pendingRec;
     pendingRec = null;
@@ -2191,6 +2198,14 @@ button, input, a { font-family: inherit; }
     submitBtn.disabled = true;
     submitBtn.textContent = '접수 중…';
 
+    if (navigator.onLine === false) {
+      sending = false;
+      pendingRec = null;
+      resetSubmitBtn();
+      toast('인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      return;
+    }
+
     try {
       HTMLFormElement.prototype.submit.call(leadForm);
     } catch (err) {
@@ -2201,10 +2216,15 @@ button, input, a { font-family: inherit; }
       return;
     }
 
+    /* 보낸 뒤 iframe이 응답 문서를 받으면 바로, 아니면 6초 뒤 완료 화면을 띄워요. */
     sheetTimer = setTimeout(function () {
+      if (sending) finishSend();
+    }, 6000);
+    failTimer = setTimeout(function () {
       if (!sending) return;
       sending = false;
       pendingRec = null;
+      clearSendTimers();
       resetSubmitBtn();
       toast('접수가 늦어지고 있어요. 잠시 후 다시 시도하시거나 전화 주세요.');
     }, 15000);
@@ -2226,6 +2246,5 @@ button, input, a { font-family: inherit; }
 
 })();
 </script>
-<iframe name="gh_hidden_iframe" id="ghHiddenFrame" title="접수 처리" aria-hidden="true" tabindex="-1" style="display:none;width:0;height:0;border:0"></iframe>
 </body>
 </html>
